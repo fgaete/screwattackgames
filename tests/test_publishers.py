@@ -2,10 +2,10 @@
 
 import pytest
 
-from retro_store.publishers.base import Publisher
-from retro_store.publishers.facebook import FacebookPublisher
-from retro_store.publishers.instagram import InstagramPublisher
-from retro_store.publishers.mercadolibre import MercadolibrePublisher
+from screwattackgames.publishers.base import Publisher
+from screwattackgames.publishers.facebook import FacebookPublisher
+from screwattackgames.publishers.instagram import InstagramPublisher
+from screwattackgames.publishers.mercadolibre import MercadolibrePublisher
 
 TODOS = [MercadolibrePublisher, InstagramPublisher, FacebookPublisher]
 

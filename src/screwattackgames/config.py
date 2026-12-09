@@ -39,10 +39,32 @@ class Settings:
     dry_run: bool
     log_level: str
 
+    # Solo necesarios para la ingesta desde Google Sheets.
+    google_sheets_id: str = ""
+    google_sheets_tab: str = "inventario"
+    google_service_account_file: str = ""
+
     @classmethod
     def load(cls) -> "Settings":
         return cls(
             database_url=_required("DATABASE_URL"),
             dry_run=_flag("DRY_RUN", default=True),
             log_level=os.getenv("LOG_LEVEL", "INFO").upper(),
+            google_sheets_id=os.getenv("GOOGLE_SHEETS_ID", "").strip(),
+            google_sheets_tab=os.getenv("GOOGLE_SHEETS_TAB", "inventario").strip(),
+            google_service_account_file=os.getenv(
+                "GOOGLE_SERVICE_ACCOUNT_FILE", ""
+            ).strip(),
         )
+
+    def require_google(self) -> None:
+        """Verifica la configuracion de Google antes de usar la planilla."""
+        if not self.google_sheets_id:
+            raise ConfigError("Falta GOOGLE_SHEETS_ID en tu .env")
+        if not self.google_service_account_file:
+            raise ConfigError("Falta GOOGLE_SERVICE_ACCOUNT_FILE en tu .env")
+        if not os.path.exists(self.google_service_account_file):
+            raise ConfigError(
+                f"No existe el archivo de credenciales: "
+                f"{self.google_service_account_file}"
+            )

@@ -14,8 +14,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from retro_store.config import ConfigError, Settings  # noqa: E402
-from retro_store.db import connection  # noqa: E402
+from screwattackgames.config import ConfigError, Settings  # noqa: E402
+from screwattackgames.db import connection  # noqa: E402
 
 TABLAS_ESPERADAS = {"items", "item_images", "listings", "sales", "pipeline_runs"}
 

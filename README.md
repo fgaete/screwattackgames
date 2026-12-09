@@ -1,4 +1,4 @@
-# Retro Store Pipeline
+# ScrewAttack Games Pipeline
 
 Pipeline de datos que toma un inventario de videojuegos y tecnologia retro y
 lo publica de forma automatica en Mercado Libre, Instagram y Facebook,
@@ -48,6 +48,8 @@ canal, pasa a `vendido` y sus demas publicaciones se cierran.
 | Postgres y no un data warehouse | El volumen es de cientos de filas, no millones. Un warehouse seria complejidad sin beneficio. |
 | Publicadores detras de una interfaz comun | Agregar un canal es escribir una clase. El nucleo no se toca. |
 | Sin ORM | El esquema vive en `migrations/` y se lee como SQL. Menos capas que explicar. |
+| La planilla manda solo antes de publicar | Una vez que un item esta publicado o vendido, su estado lo controla el pipeline: editar la planilla no puede revivir una pieza ya vendida. |
+| Validacion que junta todos los errores | Corriges la planilla de una vez en vez de descubrir un problema por ejecucion. |
 | Tabla `pipeline_runs` desde el dia uno | Un pipeline que no se puede auditar no es un pipeline. |
 | Secretos solo por variables de entorno | Nada de credenciales en el repositorio, ni en el historial de Git. |
 
@@ -55,11 +57,12 @@ canal, pasa a `vendido` y sus demas publicaciones se cierran.
 
 ```
 migrations/      esquema SQL versionado
-src/retro_store/
+src/screwattackgames/
   config.py      carga y valida variables de entorno
   db.py          conexion y bitacora de ejecuciones
   models.py      estructuras de dominio
   content.py     genera titulos, descripciones y captions
+  ingest/        lectura, validacion y carga del inventario
   publishers/    un modulo por canal, detras de una interfaz comun
 scripts/         puntos de entrada ejecutables
 tests/           tests de la logica pura
@@ -69,7 +72,7 @@ tests/           tests de la logica pura
 
 ```bash
 git clone <url-del-repo>
-cd retro-store
+cd screwattackgames
 
 python -m venv .venv
 .venv\Scripts\activate          # Windows
@@ -94,7 +97,8 @@ pytest -q
 - [x] Modelo de datos y migracion inicial
 - [x] Generacion de contenido con tests
 - [x] Interfaz de publicadores y CI
-- [ ] Ingesta de inventario
+- [x] Ingesta de inventario desde Google Sheets
+- [ ] Carga de fotos a Storage
 - [ ] Publicador de Mercado Libre
 - [ ] Publicadores de Instagram y Facebook
 - [ ] Sincronizacion de stock entre canales

@@ -1,7 +1,7 @@
 """Tests de la generacion de titulos y textos."""
 
-from retro_store.content import ML_TITLE_MAX, hashtags, ml_description, ml_title, social_caption
-from retro_store.models import Item
+from screwattackgames.content import ML_TITLE_MAX, hashtags, ml_description, ml_title, social_caption
+from screwattackgames.models import Item
 
 
 def item(**kwargs) -> Item:
